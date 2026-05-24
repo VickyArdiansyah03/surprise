@@ -1,83 +1,70 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Happy Birthday My Love 💖</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
 
+/* BACKGROUND */
 body{
-overflow-x:hidden;
 min-height:100vh;
+overflow-x:hidden;
 background:
-linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
-url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1974&auto=format&fit=crop')
-center/cover no-repeat fixed;
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1974&auto=format&fit=crop");
+background-size:cover;
 display:flex;
 justify-content:center;
 align-items:center;
-padding:40px 20px;
-position:relative;
+padding:20px;
 }
 
-/* INTRO */
+/* CINEMATIC INTRO */
 #intro{
 position:fixed;
 inset:0;
-background:radial-gradient(circle, #ff4f93, #000 70%);
+background:black;
 display:flex;
 flex-direction:column;
 justify-content:center;
 align-items:center;
 color:white;
-z-index:999999;
-cursor:pointer;
-text-align:center;
+z-index:9999;
+animation: fadeIn 2s ease;
 }
 
-.intro-glow{
-position:absolute;
-width:400px;
-height:400px;
-background:rgba(255,255,255,0.2);
-filter:blur(100px);
-border-radius:50%;
-animation: glowMove 3s infinite alternate;
+#intro h1{
+font-size:40px;
+font-family:"Great Vibes";
+color:#ff4f93;
 }
 
-@keyframes glowMove{
-from{ transform:translateY(-50px); }
-to{ transform:translateY(50px); }
+#intro p{opacity:.7}
+
+@keyframes fadeIn{
+from{opacity:0}to{opacity:1}
 }
 
 /* CARD */
 .card{
 width:100%;
-max-width:950px;
-background:rgba(255,255,255,0.12);
-border:1px solid rgba(255,255,255,0.25);
+max-width:900px;
+background:rgba(255,255,255,.1);
 backdrop-filter:blur(15px);
-border-radius:35px;
-padding:45px;
+border-radius:25px;
+padding:25px;
 text-align:center;
 color:white;
-position:relative;
-z-index:10;
-box-shadow:0 10px 40px rgba(0,0,0,0.3);
 opacity:0;
 transform:translateY(40px);
-transition:1.5s ease;
+transition:1s;
 }
 
 body.started .card{
@@ -86,106 +73,118 @@ transform:translateY(0);
 }
 
 .title{
-font-size:90px;
-font-family:'Great Vibes',cursive;
-}
-
-.subtitle{
-font-size:38px;
-font-weight:700;
-margin-bottom:25px;
-}
-
-.typing{
-font-size:18px;
-min-height:80px;
-margin-bottom:35px;
-}
-
-/* BUTTON */
-.btn{
-padding:15px 32px;
-border:none;
-border-radius:50px;
-cursor:pointer;
-font-weight:600;
-}
-
-.btn-love{
-background:white;
+font-size:60px;
+font-family:"Great Vibes";
 color:#ff4f93;
 }
 
-.btn-music{
-background:#ff4f93;
-color:white;
+.subtitle{
+margin:10px 0;
+font-size:22px;
 }
 
-/* SLIDES */
+/* BUTTON */
+button{
+padding:12px 20px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:5px;
+font-weight:600;
+}
+
+.pink{background:#ff4f93;color:white}
+.white{background:white;color:#ff4f93}
+
+/* SLIDE */
 .slideshow{
-width:100%;
-height:420px;
-border-radius:28px;
-overflow:hidden;
-margin-top:20px;
+margin-top:15px;
+height:220px;
 position:relative;
+overflow:hidden;
+border-radius:20px;
 }
 
 .slide{
 position:absolute;
 width:100%;
 height:100%;
-display:flex;
-gap:18px;
 opacity:0;
-transition:1s ease;
+transition:1s;
+display:flex;
 }
 
-.slide.active{
-opacity:1;
-}
+.slide.active{opacity:1}
 
 .slide img{
-width:50%;
-height:100%;
+width:100%;
 object-fit:cover;
-border-radius:24px;
 }
 
 /* HEART */
 .heart{
-position:absolute;
-bottom:-40px;
-animation:floatUp linear infinite;
-}
-
-@keyframes floatUp{
-0%{transform:translateY(0);opacity:0;}
-10%{opacity:1;}
-100%{transform:translateY(-120vh);opacity:0;}
-}
-
-/* MUSIC BUTTON */
-.floating-music{
 position:fixed;
-top:20px;
-right:20px;
-width:65px;
-height:65px;
-border-radius:50%;
-border:none;
-background:rgba(255,255,255,0.9);
-color:#ff4f93;
-font-size:26px;
-cursor:pointer;
-z-index:99999;
-animation:pulse 1.5s infinite;
+top:100%;
+animation:float 5s linear forwards;
 }
 
-@keyframes pulse{
-0%{transform:scale(1);}
-50%{transform:scale(1.1);}
-100%{transform:scale(1);}
+@keyframes float{
+to{transform:translateY(-120vh);opacity:0}
+}
+
+/* MUSIC BTN */
+.music{
+position:fixed;
+top:15px;
+right:15px;
+background:white;
+border-radius:50%;
+width:55px;
+height:55px;
+font-size:20px;
+}
+
+/* MODAL SURAT */
+.modal{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.6);
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:20px;
+text-align:center;
+width:80%;
+max-width:350px;
+animation: pop .4s ease;
+}
+
+@keyframes pop{
+from{transform:scale(.5);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+/* FLOWER RAIN */
+.petal{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation: fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+.title{font-size:40px}
+.slideshow{height:180px}
 }
 </style>
 </head>
@@ -194,166 +193,103 @@ animation:pulse 1.5s infinite;
 
 <!-- INTRO -->
 <div id="intro">
-<div class="intro-glow"></div>
-<h1>💖 Your Birthday Movie</h1>
-<p>Tap to Start Experience</p>
-<span>🔊 Sound On Recommended</span>
+<h1>💖 Birthday Movie</h1>
+<p>Tap untuk mulai</p>
 </div>
 
-<!-- 🎵 MUSIC (SUDAH DIGANTI FILE KAMU) -->
+<!-- MUSIC -->
 <audio id="music" loop>
-  <source src="ultah.mp3" type="audio/mpeg">
+<source src="ultah.mp3">
 </audio>
 
-<!-- BUTTON MUSIC -->
-<button class="floating-music" onclick="toggleMusic()">🎵</button>
-
-<div id="hearts"></div>
+<button class="music" onclick="toggleMusic()">🎵</button>
 
 <div class="card">
 
-<h1 class="title">Happy Birthday</h1>
+<div class="title">Happy Birthday</div>
 <div class="subtitle">Aca Sayang 💖</div>
 
-<div class="typing" id="typing"></div>
+<button class="pink" onclick="openLetter()">💌 Surat</button>
+<button class="white" onclick="confetti()">🎉 Surprise</button>
 
-<button class="btn btn-love" onclick="openLetter()">Buka Surat 💌</button>
-<button class="btn btn-music" onclick="launchConfetti()">Surprise 🎉</button>
 <div class="slideshow">
+<div class="slide active"><img src="foto1.jpeg"></div>
+<div class="slide"><img src="foto2.jpeg"></div>
+<div class="slide"><img src="foto3.jpeg"></div>
+</div>
 
-    <div class="slide active">
-      <img src="D:\halim\F\foto1.jpeg">
-      <img src="D:\halim\F\foto2.jpeg">
-    </div>
-  
-    <div class="slide">
-      <img src="D:\halim\F\foto3.jpeg">
-      <img src="D:\halim\F\foto1.jpeg">
-    </div>
-  
-  </div>
+</div>
+
 <!-- MODAL -->
-<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:9999;">
-
-    <div style="
-      background:white;
-      padding:30px;
-      border-radius:20px;
-      text-align:center;
-      max-width:400px;
-      color:#333;
-    ">
-  
-      <h2 style="color:#ff4f93;margin-bottom:10px;">
-        My Love 💖
-      </h2>
-  
-      <p style="color:#444;margin-bottom:20px;">
-        Happy Birthday sayang ✨ I love you forever 💖
-      </p>
-  
-      <button onclick="closeLetter()" style="
-        padding:12px 24px;
-        border:none;
-        border-radius:30px;
-        background:#ff4f93;
-        color:white;
-        cursor:pointer;
-        font-weight:600;
-      ">
-        Tutup
-      </button>
-  
-    </div>
-  </div>
+<div class="modal" id="modal">
+<div class="box">
+<h3>My Love 💖</h3>
+<p>Happy Birthday sayang ✨ aku sayang kamu</p>
+<button onclick="closeLetter()" class="pink">Tutup</button>
+</div>
+</div>
 
 <script>
 
-const intro = document.getElementById("intro");
-const music = document.getElementById("music");
-const btn = document.querySelector(".floating-music");
+let intro=document.getElementById("intro")
+let music=document.getElementById("music")
 
-music.volume = 0.6;
-
-// 🔥 FIX MUSIC START
-function startMusic(){
-  music.play().catch(err=>{
-    console.log("Music blocked:", err);
-  });
+intro.onclick=()=>{
+intro.style.display="none"
+document.body.classList.add("started")
+music.play()
+startEffects()
 }
 
-intro.addEventListener("click", () => {
-
-intro.style.opacity = "0";
-
-setTimeout(() => {
-intro.remove();
-document.body.classList.add("started");
-}, 1200);
-
-launchConfetti();
-startMusic();
-});
-
-// TOGGLE MUSIC
 function toggleMusic(){
-if(music.paused){
-startMusic();
-btn.innerHTML="🎵";
-}else{
-music.pause();
-btn.innerHTML="🔇";
-}
+music.paused?music.play():music.pause()
 }
 
-// TYPING
-const text="Hari ini spesial untuk kamu 💖";
-let i=0;
-
-function typing(){
-if(i<text.length){
-document.getElementById("typing").innerHTML+=text[i];
-i++;
-setTimeout(typing,50);
-}
-}
-typing();
-
-// HEART
+/* SLIDE */
+let i=0
 setInterval(()=>{
-const h=document.createElement("div");
-h.className="heart";
-h.innerHTML="💖";
-h.style.left=Math.random()*100+"vw";
-h.style.fontSize=Math.random()*20+15+"px";
-document.getElementById("hearts").appendChild(h);
-setTimeout(()=>h.remove(),5000);
-},300);
+let s=document.querySelectorAll(".slide")
+s[i].classList.remove("active")
+i=(i+1)%s.length
+s[i].classList.add("active")
+},3000)
 
-// SLIDESHOW
-let s=0;
-setInterval(()=>{
-let slides=document.querySelectorAll(".slide");
-slides[s].classList.remove("active");
-s=(s+1)%slides.length;
-slides[s].classList.add("active");
-},3000);
+/* CONFETTI */
+function confetti(){
+window.confetti({particleCount:120,spread:80})
+}
 
-// MODAL
+/* SURAT */
 function openLetter(){
-document.getElementById("modal").style.display="flex";
-launchConfetti();
+document.getElementById("modal").style.display="flex"
+confetti()
 }
 function closeLetter(){
-document.getElementById("modal").style.display="none";
+document.getElementById("modal").style.display="none"
 }
 
-// CONFETTI
-function launchConfetti(){
-confetti({particleCount:150,spread:100,origin:{y:0.6}});
-}
+/* HEART */
+setInterval(()=>{
+let h=document.createElement("div")
+h.innerHTML="💖"
+h.className="heart"
+h.style.left=Math.random()*100+"vw"
+document.body.appendChild(h)
+setTimeout(()=>h.remove(),5000)
+},300)
 
-setTimeout(launchConfetti,1500);
+/* FLOWER RAIN */
+function startEffects(){
+setInterval(()=>{
+let p=document.createElement("div")
+p.className="petal"
+p.innerHTML="🌸"
+p.style.left=Math.random()*100+"vw"
+p.style.animationDuration=(Math.random()*3+2)+"s"
+document.body.appendChild(p)
+setTimeout(()=>p.remove(),5000)
+},200)
+}
 
 </script>
 
